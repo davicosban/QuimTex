@@ -1,0 +1,13 @@
+% Gerado pelo QuimTex. Edite os comandos no arquivo de origem.
+\RequirePackage{tikz}
+\RequirePackage[version=4]{mhchem}
+\providecommand{\folhabusca}[2]{%
+  \ifcsname folha@#1@\detokenize{#2}\endcsname
+    \csname folha@#1@\detokenize{#2}\endcsname
+  \else\textbf{[verifique o comando]}\fi}
+\providecommand{\formula}[1]{\folhabusca{formula}{#1}}
+\providecommand{\lewis}[1]{\folhabusca{lewis}{#1}}
+\providecommand{\massa}[1]{\folhabusca{massa}{#1}}
+\expandafter\def\csname folha@formula@\detokenize{água}\endcsname{\ce{H2O}}
+\expandafter\def\csname folha@lewis@\detokenize{H2O}\endcsname{\begin{tikzpicture}[baseline=(current bounding box.center),x=10mm,y=10mm]\node[inner sep=1pt,font=\small] (at0) at (0.0000,0.0000) {O};\node[inner sep=1pt,font=\small] (at1) at (-0.8660,0.5000) {H};\node[inner sep=1pt,font=\small] (at2) at (0.8660,0.5000) {H};\draw (-0.1559,0.0900) -- (-0.7101,0.4100);\draw (0.1559,0.0900) -- (0.7101,0.4100);\fill (0.0420,0.2000) circle (.8pt);\fill (-0.0420,0.2000) circle (.8pt);\fill (-0.0420,-0.2000) circle (.8pt);\fill (0.0420,-0.2000) circle (.8pt);\end{tikzpicture}}
+\expandafter\def\csname folha@massa@\detokenize{água}\endcsname{18,02~g/mol}

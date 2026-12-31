@@ -1,0 +1,54 @@
+#ciencia {font-weight:650;padding:0 8px;border-color:var(--linha);flex:none}
+#alertaReacao,.qtErro,#qtMensagem {color:var(--erro)}
+#sumario {width:min(400px,60vw);overflow:auto}
+#buscarSecao {width:100%}
+#infoIndice {padding:7px 8px;color:var(--fraco);font-size:12px}
+#secoes .nome {height:auto;padding-block:7px;justify-content:space-between;text-align:left}
+#secoes .nome small {color:var(--fraco);max-width:42%;text-overflow:ellipsis;overflow:hidden}
+#secoes li.ativo {background:var(--marcado)}
+#secoes .nome:hover,#bancada button:hover {scale:1}
+.qtCapa {width:44px;height:56px;flex:none;object-fit:contain;background:white;border:1px solid var(--linha);border-radius:2px;box-shadow:0 2px 4px #0002}
+#matematica {position:fixed;pointer-events:none;z-index:1000;padding:12px 17px;border:1px solid var(--linha);background:var(--flutua);color:var(--texto);border-radius:5px;box-shadow:var(--sombra);max-width:min(90vw,720px);max-height:45vh;overflow:hidden}
+#matematica svg {stroke:none;fill:currentColor}
+#matematica .katex-display {margin:0;font-size:17px}
+#bancada {width:min(840px,93vw);max-height:92vh;padding:0;overflow:auto;overscroll-behavior:contain}
+#bancada[open] {display:flex;flex-direction:column}
+#bancada::backdrop {background:#090e1880}
+.qt-top,#modos,.qtLinha {display:flex;align-items:center;gap:8px}
+.qt-top {padding:16px 22px 10px}
+#fimCiencia {font-size:24px}
+#modos {gap:12px;padding:0 22px;border-bottom:1px solid var(--linha);overflow-x:auto;flex:none}
+#modos button {font-weight:550;color:var(--fraco);height:39px;padding:0 5px;border-bottom:3px solid transparent;border-radius:0}
+#modos [aria-pressed=true] {color:var(--texto);border-bottom-color:var(--destaque,var(--f4));font-weight:700}
+#qtArea {padding:16px 22px 20px;overflow:auto;min-height:220px}
+#qtMensagem:not(:empty) {padding:8px 22px 16px}
+#bancada label {margin:0 0 10px}
+#bancada h3 {margin:15px 0 9px;font-size:16px}
+#bancada textarea {display:block;margin-top:7px;resize:vertical;background:var(--fundo);border:1px solid var(--borda);color:var(--texto);font:14px/1.6 var(--mono);padding:9px 12px;width:100%;border-radius:3px;user-select:text}
+#bancada p,#qtNota {font-size:13px;color:var(--fraco);line-height:1.5;overflow-wrap:anywhere;user-select:text}
+#bancada .qtErro {color:var(--erro)}
+.qtLinha {flex-wrap:wrap;margin:10px 0}
+.qtLinha button:not(.primario){border-color:var(--borda)}
+.qtLinha button {height:34px}
+#bancada .qtLinha :is(input,select) {margin:0;flex:1;min-width:110px;width:auto;max-width:100%}
+#bancada table {width:100%;border-collapse:collapse;user-select:text;font-variant-numeric:tabular-nums}
+#bancada :is(td,th) {text-align:left;padding:6px 10px;border-bottom:1px solid var(--linha)}
+#bancada tr:first-child {background:var(--alto);font-weight:600}
+#bancada tr.qtErro {background:var(--erro-fundo)}
+#qtItens {max-height:38vh;overflow:auto}
+#qtItens .qtLinha {padding:10px 6px;border-bottom:1px solid var(--linha);margin:0;flex-wrap:nowrap}
+#qtItens .qtLinha div {flex:1;overflow-wrap:anywhere;user-select:text}
+#qtItens small {display:block;margin-top:5px;color:var(--fraco)}
+.qtForm,.qtCol {display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+.qtCol>* {min-width:0}
+.qtCol.qtVista {grid-template-columns:1.6fr 1fr}
+#qtCanvas {width:100%;background:radial-gradient(ellipse at 44% 36%,#344259,#111824);border-radius:5px;touch-action:none;cursor:grab}
+#qtCanvas:active {cursor:grabbing}
+#qtLegenda3d {display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+#qtLegenda3d span {border-left:5px solid;padding-left:6px}
+#qtFormula {font:600 21px var(--mono);user-select:text}
+#qtGrafico {max-height:46vh;align-self:center;overflow:auto}
+#qtGrafico svg {width:100%;height:auto;stroke:none;background:var(--painel)}
+#qtDados {white-space:pre;tab-size:8}
+@media(max-width:700px){.qtCol,.qtCol.qtVista,.qtForm {grid-template-columns:1fr} #modos{gap:3px}}
+

@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,chemfig,xcolor}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[version=4]{mhchem}
+\input{quimica}
+\definecolor{mar}{HTML}{116454}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\refname}{Referência}
+\pagestyle{myheadings}
+\markright{\small\color{mar}\textsf{QuimTex \quad / \quad Caderno de química}}
+\begin{document}
+{\sffamily\color{mar}\bfseries\LARGE Moléculas, equações e dados\par}
+{\large Um relatório de exemplo para explorar o painel Ciência\par}
+
+\section{A molécula de água}
+Na fórmula \formula{água}, os índices mostram dois átomos de hidrogênio para cada átomo de oxigênio. A massa molar calculada é \massa{água}. Na representação de Lewis, os dois pares isolados aparecem junto ao oxigênio.
+
+\begin{center}
+\lewis{H2O}
+\end{center}
+
+Para inspecionar o modelo tridimensional, coloque o cursor no comando da fórmula e abra \textbf{Ciência}. Arraste o modelo para observar a disposição dos átomos de diferentes ângulos.
+
+\section{Conservação de átomos e carga}
+Compare os dois lados da equação no painel \textbf{Reações}.
+\[
+\ce{2 H2 + O2 -> 2 H2O}
+\]
+
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+Grandeza & Reagentes & Produtos\\
+\hline
+H & 4 & 4\\
+O & 2 & 2\\
+Carga total & 0 & 0\\
+\hline
+\end{tabular}
+\end{center}
+
+Cada elemento tem a mesma contagem nos dois lados. Essa igualdade confere o balanceamento, sem estabelecer se uma reação ocorre.
+
+\section{Como ler a variação}
+Na seção~\ref{sec:dados}, a concentração passa de $0{,}80$ para $0{,}29$ mol/L. A queda relativa é
+\[
+  \frac{C_0-C_f}{C_0}\times 100
+  =\frac{0{,}80-0{,}29}{0{,}80}\times 100
+  =63{,}75\%.
+\]
+Passe o mouse sobre o código da expressão para ver a prévia. O guia local~\cite{quimtex} descreve os atalhos.
+
+\newpage
+\input{dados}
+\bibliographystyle{plain}
+\bibliography{referencias}
+\end{document}

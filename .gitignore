@@ -1,0 +1,13 @@
+# LaTeX, Java e Python embutidos: vão só no zip de Releases
+runtime/
+*.zip
+.backup*/
+.impeccable/
+__pycache__/
+.historico/
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.folha-tmp
