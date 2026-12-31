@@ -36,9 +36,19 @@ DESENHO = r"""\RequirePackage{graphicx}
     \sbox{\folhacaixa}{\resizebox{#1}{!}{\usebox{\folhacaixa}}}%
   \fi
   \ensuremath{\vcenter{\hbox{\usebox{\folhacaixa}}}}% desenhos lado a lado se alinham pelo meio
-  \endgroup}"""
+  \endgroup}
+% Entre dois desenhos com um espaço comum no meio entra mais 1em: colados, parecem uma molécula só.
+% Cada desenho termina com um kern de 1sp, que é como o seguinte o reconhece.
+\newcommand{\folhavizinho}[1]{%
+  \ifhmode\ifdim\lastskip>0pt \ifdim\lastskip<.9em
+    \begingroup\skip0=\lastskip \unskip
+    \ifnum\lastkern=1 \hskip0pt plus10em\penalty0\hskip0pt plus-10em\hskip1em\relax\fi % a linha pode acabar aqui
+    \hskip\skip0\relax\endgroup
+  \fi\fi\fi
+  #1\ifhmode\kern1sp\relax\fi}"""
 # O texto embaixo do desenho. Num grupo, todos descem até o fim do desenho mais fundo, medido uma vez só.
 TEXTO = r"""\newdimen{\folhabaixo}
+\newcommand{\folhafolga}{3ex}
 \providecommand{\folhamede}[3]{%
   \sbox{\folhacaixa}{\folhalimite{#1}{#2}{#3}}%
   \ifdim\dp\folhacaixa>\folhabaixo \folhabaixo=\dp\folhacaixa\fi}
@@ -53,7 +63,7 @@ TEXTO = r"""\newdimen{\folhabaixo}
   \edef\folhachave{folha@grupo@\detokenize{#2@#3@#4}}%
   \ifcsname\folhachave @\the\inputlineno\endcsname\edef\folhachave{\folhachave @\the\inputlineno}\fi
   \ifcsname\folhachave\endcsname\csname\folhachave\endcsname\fi
-  \begin{tabular}[t]{@{}c@{}}\folhalimite{#1}{#2}{#3}\rule[-\folhabaixo]{0pt}{0pt}\\ \noalign{\vskip1.5ex}#4\end{tabular}%
+  \begin{tabular}[t]{@{}c@{}}\folhalimite{#1}{#2}{#3}\rule[-\folhabaixo]{0pt}{0pt}\\ \noalign{\vskip1.5ex}#4\\ \noalign{\vskip\folhafolga}\end{tabular}%
   \endgroup}"""
 DESENHOS = ("quimica", "reacao", "estrutura", "mecanismo", *projecoes.PROJECOES)
 # Larga demais, a reação vira um parágrafo: quebra de preferência antes de uma seta e, se preciso, antes de um +.
@@ -122,7 +132,7 @@ def montar(resultados):
     for cmd in comandos:
         if cmd in ("quimica", "estrutura", *projecoes.PROJECOES):
             # !o: o texto de baixo só vale colado na chave, e o espaço depois do desenho não some
-            linhas.append(rf"\ProvideDocumentCommand{{\{cmd}}}{{O{{\linewidth}} m !o}}{{\IfNoValueTF{{#3}}{{\folhalimite{{#1}}{{{cmd}}}{{#2}}}}{{\folhatexto{{#1}}{{{cmd}}}{{#2}}{{#3}}}}}}")
+            linhas.append(rf"\ProvideDocumentCommand{{\{cmd}}}{{O{{\linewidth}} m !o}}{{\folhavizinho{{\IfNoValueTF{{#3}}{{\folhalimite{{#1}}{{{cmd}}}{{#2}}}}{{\folhatexto{{#1}}{{{cmd}}}{{#2}}{{#3}}}}}}}}")
         elif cmd not in ("reacao", "mecanismo"):
             linhas.append(rf"\providecommand{{\{cmd}}}[1]{{\folhabusca{{{cmd}}}{{#1}}}}")
     for (cmd, nome), valor in sorted(resultados.items()):
@@ -202,7 +212,7 @@ class Gerador:
                 return anel(nome)
             item = dados[nome]
             if not item["smiles"]:
-                raise ValueError(f"Nome não reconhecido: {nome}." + sugestao(nome))
+                raise ValueError(f"Nome não reconhecido: “{nome}”." + sugestao(nome))
             if cmd not in item:
                 if cmd == "quimica":
                     item[cmd] = desenhar(item["smiles"])
@@ -234,7 +244,7 @@ class Gerador:
                     if nome in COMUNS or not digitada(nome):
                         smiles = COMUNS.get(nome) or dados[nome]["smiles"]
                         if not smiles:
-                            raise ValueError(f"Nome não reconhecido: {nome}." + sugestao(nome))
+                            raise ValueError(f"Nome não reconhecido: “{nome}”." + sugestao(nome))
                         valor = estrutura(smiles)
                     else:
                         valor = linear(nome)

@@ -374,6 +374,13 @@ function listar(p) {
 }
 
 // Página inicial
+function quando(segundos) {
+  if (!segundos) return '';
+  const passou = Date.now() / 1000 - segundos, fmt = new Intl.RelativeTimeFormat('pt-BR', { numeric: 'auto' });
+  if (passou < 60) return 'editado agora';
+  const [unidade, tamanho] = [['year', 31557600], ['month', 2629800], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]].find(([, t]) => passou >= t);
+  return 'editado ' + fmt.format(-Math.floor(passou / tamanho), unidade);
+}
 montarTabela($('#tabela'));
 
 function recentes() {
@@ -401,7 +408,7 @@ function recentes() {
     const abrir=el('button', {
       className: 'projeto', title: pasta, onclick: tentar(() => escolher(() => api.abrir_pasta(pasta))),
     }, celula(...elemento(nome, pasta), proj.recentes.indexOf(pasta) + 1),
-       el('span', { className: 'local' }, el('strong', { textContent: nome }), el('small', { textContent: pasta })),
+       el('span', { className: 'local' }, el('strong', { textContent: nome }), el('small', { textContent: [quando(proj.editados?.[pasta]), pasta.split(/[\\/]/).filter(Boolean).at(-2)].filter(Boolean).join(' · ') })),
        icone('entrar'));
     const estrela=el('button',{className:'fixar',textContent:fixos.has(pasta)?'★':'☆',title:fixos.has(pasta)?'Desafixar':'Fixar projeto',onclick:tentar(()=>organizar('fixar',''))});
     estrela.setAttribute('aria-pressed',fixos.has(pasta));
@@ -508,12 +515,20 @@ async function apagar(rel) {
   if (!ativo && proximo) await abrirArquivo(proximo);
 }
 
+// Opções com a miniatura de cada uma; o valor fica no próprio grupo, como em um select.
+function cartoes({ rotulo, opcoes }) {
+  const grupo = el('fieldset', { className: 'cartoes', value: opcoes[0], onchange: e => { grupo.value = e.target.value; } }, el('legend', { textContent: rotulo }),
+    ...opcoes.map((o, i) => el('label', {}, el('input', { type: 'radio', name: 'cartao', value: o, checked: !i }),
+      el('img', { src: `miniaturas/modelo-${normalizar(o).replace(/\W+/g, '-')}.png`, alt: '' }), o)));
+  return grupo;
+}
+
 // Um diálogo por vez; devolve null se cancelar, ou { acao, ...campos }.
 let fila = Promise.resolve();
 function perguntar(opcoes) {
   return fila = fila.then(() => new Promise(ok => {
     const { titulo, texto, campos = [], corpo = [], botoes, amplo } = opcoes, d = $('#dialogo');
-    const entradas = campos.map(c => c.opcoes
+    const entradas = campos.map(c => c.cartoes ? cartoes(c) : c.opcoes
       ? el('select', {}, ...c.opcoes.map(o => el('option', { textContent: o })))
       : el('input', { value: c.valor ?? '', placeholder: c.exemplo ?? '', required: true, spellcheck: false }));
     function concluir(acao) {
@@ -525,7 +540,7 @@ function perguntar(opcoes) {
     d.firstElementChild.onsubmit = e => { e.preventDefault(); concluir(e.submitter?.value || botoes[0]?.acao || ''); };
     d.oncancel = e => { e.preventDefault(); concluir(''); };
     d.firstElementChild.replaceChildren(el('h2', { textContent: titulo }), ...(texto ? [el('p', { textContent: texto })] : []),
-      ...campos.map((c, i) => el('label', {}, c.rotulo, entradas[i])), ...corpo,
+      ...campos.map((c, i) => c.cartoes ? entradas[i] : el('label', {}, c.rotulo, entradas[i])), ...corpo,
       el('div', { className: 'fim' }, el('button', { type: 'button', textContent: 'Cancelar', onclick: () => concluir('') }),
         ...botoes.map(b => el('button', { value: b.acao, textContent: b.rotulo, className: b.classe ?? '' }))));
     d.classList.toggle('amplo', !!amplo);
@@ -643,14 +658,28 @@ function mostrarProblemas(log) {
   b.classList.toggle('erro', erros > 0);
   mostrarElemento(erros);
   $('#logs').replaceChildren(
-    ...problemas.map(e => el('button', {
+    ...problemas.map(e => el('div', { className: 'caixa-problema ' + e.tipo }, el('button', {
       className: 'problema ' + e.tipo,
       onclick: tentar(async () => { if (e.arquivo && e.arquivo !== ativo && !await abrirArquivo(e.arquivo)) return; if (e.linha) irLinha(e.linha); }),
     }, icone(e.tipo), el('b', { textContent: e.dica || e.msg }), el('span', { className: 'fraco', textContent: e.linha ? `${e.arquivo || 'linha'}:${e.linha}` : '' }),
-    ...(e.dica ? [el('code', { textContent: e.msg })] : []))),
+    ...(e.dica ? [el('code', { textContent: e.msg })] : [])), ...correcao(e))),
     ...(problemas.length ? [] : [el('p', { className: 'dica', textContent: log ? 'Nenhum erro na última compilação.' : 'Os erros aparecem aqui depois de recompilar.' })]),
     ...(log ? [el('details', {}, el('summary', { textContent: 'Log completo' }), el('pre', { textContent: log }))] : []));
   marcarLinhas();
+}
+
+// "Você quis dizer “benzeno”?" ganha um botão que faz a troca na linha do erro.
+function correcao(e) {
+  const m = e.msg.match(/“([^”]+)”\. Você quis dizer “([^”]+)”\?/);
+  if (!m || !e.linha || !e.arquivo) return [];
+  return [el('button', { className: 'corrigir', textContent: `Trocar por ${m[2]}`, onclick: tentar(async () => {
+    if (e.arquivo !== ativo && !await abrirArquivo(e.arquivo)) return;
+    const n = e.linha - 1, ch = cm.getLine(n)?.indexOf(m[1]) ?? -1;
+    if (ch < 0) { irLinha(Math.min(e.linha, cm.lineCount())); return status('Esse trecho já mudou. Confira a linha.'); }
+    cm.replaceRange(m[2], { line: n, ch }, { line: n, ch: ch + m[1].length });
+    irLinha(e.linha);
+    if (!compilando) await compilar();                     // compilando, seria "Parar"; a troca já agendou a próxima
+  }) })];
 }
 
 function marcarLinhas() {
@@ -746,8 +775,8 @@ const acoes = {
   tema: async b => mostrarAparencia(await api.aparencia(null, b.dataset.v)),
   novo: async () => {
     const r = await perguntar({
-      titulo: 'Novo projeto', texto: 'Depois escolha a pasta onde ele vai ficar.',
-      campos: [{ nome: 'nome', rotulo: 'Nome', exemplo: 'Introdução à Gravitação' }, { nome: 'modelo', rotulo: 'Modelo', opcoes: proj.modelos }],
+      titulo: 'Novo projeto', texto: 'Depois escolha a pasta onde ele vai ficar.', amplo: true,
+      campos: [{ nome: 'nome', rotulo: 'Nome', exemplo: 'Funções orgânicas' }, { nome: 'modelo', rotulo: 'Modelo', cartoes: true, opcoes: proj.modelos }],
       botoes: [{ acao: 'ok', rotulo: 'Escolher pasta', classe: 'primario' }],
     });
     if (r) await escolher(() => api.novo_projeto(r.nome, r.modelo));

@@ -1,5 +1,6 @@
 """Anéis com substituintes digitados: \\quimica{benzeno(1-R)(4-OH)}. A posição 1 fica no alto e a contagem segue o relógio."""
 import re
+from difflib import get_close_matches
 from math import cos, radians
 
 from .linear import ORDEM, ligacao, ligar, vertice, virado
@@ -25,6 +26,9 @@ def anel(texto):
     nome, ramos = FORMA.fullmatch(texto).groups()
     chave = re.sub("^cicloex", "ciclohex", sem_acento(nome).replace("-", ""))
     if chave not in ANEIS:
+        perto = get_close_matches(chave, ANEIS, n=1, cutoff=.72)
+        if perto:
+            raise ValueError(f"Não conheço o anel “{nome}”. Você quis dizer “{perto[0]}”?")
         raise ValueError(f"Não conheço o anel “{nome}”. Use benzeno, piridina, piperidina, pirrol, furano, tiofeno, "
                          "ciclopentadieno ou de ciclopropano a ciclo-octano (e -eno).")
     n, duplas, hetero = ANEIS[chave]

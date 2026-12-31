@@ -17,7 +17,7 @@ export async function bancada(ctx,reacoes){
   let estado;
   function inserir(s,manter=false){
     if(!ehTex)return erro('Abra um arquivo .tex para inserir código.');
-    if(contexto().ativo!==ativo||contexto().seq!==seq)return erro('O documento mudou. Reabra Ciência.');
+    if(contexto().ativo!==ativo||contexto().seq!==seq)return erro('O documento mudou. Reabra Ferramentas.');
     dlg.close();
     // Um comando inserido dentro de outro invalidaria o argumento químico.
     if(alvo&&!trecho&&/^\\(?:formula|quimica)\{/.test(s)){
@@ -79,7 +79,7 @@ export async function bancada(ctx,reacoes){
       sel.onchange=()=>{origem=reacoes[+sel.value];eq.value=origem.texto;validar()};
       a.append(sel,b('Ir à linha',()=>{dlg.close();ir(origem.linha+1)}),b('Atualizar equação',()=>{
         const de=cm.posFromIndex(origem.inicio),ate=cm.posFromIndex(origem.inicio+origem.texto.length);
-        if(!eq.value.trim()||cm.getRange(de,ate)!==origem.texto)return erro('Confira a equação e reabra Ciência.');
+        if(!eq.value.trim()||cm.getRange(de,ate)!==origem.texto)return erro('Confira a equação e reabra Ferramentas.');
         dlg.close();cm.replaceRange(eq.value.trim(),de,ate);cm.focus();
       }));
     }

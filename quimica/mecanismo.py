@@ -76,4 +76,5 @@ def montar(texto, desenho):
         folga = 4 if tipo == "a" else 2                          # passa por fora do par de elétrons
         setas.append(rf"\draw[shorten <={folga}pt,shorten >=2pt]({de}.{a})to[out={a},in={b},min distance=14pt]({ate}.{b});")
     # as setas não ocupam espaço: a haste invisível reserva o lugar delas
-    return r"\rule[-2.2em]{0pt}{5.4em}" + saida + rf"\chemmove{{{''.join(setas)}}}"
+    haste = r"\rule[-3.6em]{0pt}{6.8em}" if any("out=270" in s for s in setas) else r"\rule[-2.2em]{0pt}{5.4em}"
+    return haste + saida + rf"\chemmove{{{''.join(setas)}}}"

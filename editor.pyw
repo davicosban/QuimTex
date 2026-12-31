@@ -236,6 +236,14 @@ def ler_texto(caminho):
         return f.read()
 
 
+def editado(pasta):
+    """Quando um arquivo de texto da pasta do projeto mudou pela última vez, em segundos; 0 se não houver."""
+    try:
+        return max((f.stat().st_mtime for p in ("*.tex", "*.bib", "*/*.tex", "*/*.bib") for f in pathlib.Path(pasta).glob(p) if f.name != "quimica.tex"), default=0)
+    except OSError:
+        return 0
+
+
 def gerado(arquivo):
     from quimica.gera import gerado as reconhecer   # traz o gerador só quando há um quimica.tex
     return reconhecer(arquivo)
@@ -446,7 +454,8 @@ class Api(Projetos):
 
     def projeto(self):
         if not self._raiz:
-            return {"nome": None, "arquivos": [], "fixos": self._fixos, "recentes": self._recentes, "modelos": list(MODELOS)}
+            return {"nome": None, "arquivos": [], "fixos": self._fixos, "recentes": self._recentes, "modelos": list(MODELOS),
+                    "editados": {p: editado(p) for p in self._recentes}}
         self._lista = [p.relative_to(self._raiz).as_posix() for p in self._arquivos()]
         return {"nome": self._raiz.name, "recentes": self._recentes, "modelos": list(MODELOS),
                 "sessao": self._sessoes.get(str(self._raiz), {}),
@@ -914,7 +923,7 @@ class Api(Projetos):
         with self._compilando, tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
             pasta = pathlib.Path(d).resolve()
             tex = pasta / "desenho.tex"
-            tex.write_text("\n".join([preambulo, r"\begin{document}", *extras, r"\setbox0\hbox{\begingroup " + trecho + r"\endgroup}", r"""\hoffset0pt \voffset0pt \pdfhorigin0pt \pdfvorigin0pt
+            tex.write_text("\n".join([preambulo, r"\begin{document}\ifdefined\folhafolga\def\folhafolga{0pt}\fi", *extras, r"\setbox0\hbox{\begingroup " + trecho + r"\endgroup}", r"""\hoffset0pt \voffset0pt \pdfhorigin0pt \pdfvorigin0pt
 \pdfpagewidth\dimexpr\wd0+4pt\relax \pdfpageheight\dimexpr\ht0+\dp0+4pt\relax
 \shipout\vbox{\kern2pt\hbox{\kern2pt\box0}}
 \end{document}

@@ -7,7 +7,7 @@ import json
 import re
 import urllib.request
 
-VERSAO = "2026.12.31"
+VERSAO = "2026.12.31.1"
 ENDERECO = "https://raw.githubusercontent.com/davicosban/QuimTex/main/versao.json"
 
 

@@ -10,9 +10,9 @@ O ZIP opcional **Complementos-TeX.zip** reúne ferramentas extras do MiKTeX, arq
 
 Os projetos continuam nas pastas que você escolheu. Copie esses projetos separadamente e use **Abrir pasta** no computador de destino. A lista de recentes, as opções e o cache de química são locais a cada usuário do Windows.
 
-## Ciência no editor
+## Ferramentas
 
-Abra **Ciência** junto ao seletor de documento ou use **Ctrl+Shift+L**. Os recursos científicos ficam no editor e funcionam sem internet. Para experimentar, abra a pasta **Exemplo-Ciencia** como projeto. Ela já inclui um PDF de duas páginas, as fontes, os dados simulados e uma referência ao guia local. Faça uma cópia da pasta se quiser preservar o original.
+Abra **Ferramentas** junto ao seletor de documento ou use **Ctrl+Shift+L**. Os recursos científicos ficam no editor e funcionam sem internet. Para experimentar, abra a pasta **Exemplo-Ciencia** como projeto. Ela já inclui um PDF de duas páginas, as fontes, os dados simulados e uma referência ao guia local. Faça uma cópia da pasta se quiser preservar o original.
 
 ### Navegação e matemática
 
@@ -22,7 +22,7 @@ Passe o mouse sobre uma fórmula entre cifrões, \(...\), \[...\] ou nos ambient
 
 ### Reações
 
-No arquivo .tex, o contador ao lado de Ciência assinala reações com diferenças ou espécies não reconhecidas. O editor acompanha as primeiras 80 ocorrências simples de \ce e \reacao com setas e argumentos sem chaves internas. Para conferir outra expressão, cole-a em **Reações**. Use uma equação por vez e escreva cargas como Fe^3+ e Cl-. Separe as espécies com espaços em torno de +. A conferência aceita coeficientes inteiros positivos, fórmulas, hidratos, elétrons e nomes do catálogo. Os nomes de gases diatômicos seguem a convenção de \reacao.
+No arquivo .tex, o contador ao lado de Ferramentas assinala reações com diferenças ou espécies não reconhecidas. O editor acompanha as primeiras 80 ocorrências simples de \ce e \reacao com setas e argumentos sem chaves internas. Para conferir outra expressão, cole-a em **Reações**. Use uma equação por vez e escreva cargas como Fe^3+ e Cl-. Separe as espécies com espaços em torno de +. A conferência aceita coeficientes inteiros positivos, fórmulas, hidratos, elétrons e nomes do catálogo. Os nomes de gases diatômicos seguem a convenção de \reacao.
 
 O painel compara contagens por elemento e carga em cada etapa. **Usar sugestão** altera o campo de conferência. **Atualizar equação** aplica o resultado ao trecho original. A sugestão requer uma etapa e solução positiva única. **Inserir tabela** envia a contagem ao texto. Use \ce para fórmulas com mhchem, ou \reacao com o modelo de química para estruturas por nome. A conservação não determina viabilidade, condições ou rendimento.
 
@@ -94,9 +94,9 @@ Pesquise um símbolo por nome ou comando. Clique em **Favoritos**, marque os sí
 ## Escrever e revisar
 
 - **Auto** fica ao lado de **Recompilar**. O QuimTex ajusta a pausa antes de compilar entre 0,8 e 1,8 segundo conforme o ritmo de digitação. A escolha fica salva entre sessões. Se editar durante a compilação, o QuimTex agenda a próxima.
-- **Ctrl+Enter** ou **Ctrl+S** compila manualmente. **Parar** cancela a tarefa. O botão **Erros** leva à linha do problema. Enquanto você edita, dois processos do LaTeX esperam com os pacotes já lidos, e por isso recompilar é mais rápido. Eles se encerram após um minuto e meio sem uso ou ao fechar o projeto. A primeira compilação e as mudanças no meio da lista de pacotes demoram mais. Se um título ou rótulo novo mudar a numeração, o PDF aparece primeiro e as referências se acertam em seguida. O QuimTex mantém a última prévia na tela se o LaTeX falhar.
+- **Ctrl+Enter** ou **Ctrl+S** compila manualmente. **Parar** cancela a tarefa. O botão **Erros** leva à linha do problema e, para um nome com erro de digitação, oferece a troca. Enquanto você edita, dois processos do LaTeX esperam com os pacotes já lidos, e por isso recompilar é mais rápido. Eles se encerram após um minuto e meio sem uso ou ao fechar o projeto. A primeira compilação e as mudanças no meio da lista de pacotes demoram mais. Se um título ou rótulo novo mudar a numeração, o PDF aparece primeiro e as referências se acertam em seguida. O QuimTex mantém a última prévia na tela se o LaTeX falhar.
 - **Ctrl+Espaço** sugere comandos e compostos. Digitar “acido” também encontra “ácido”. O editor oferece os arquivos locais em `\input` e `\include`.
-- O botão de imagem, na barra do código, salva em PNG a estrutura em que o cursor está, para usar no Word ou no PowerPoint. Funciona com `\quimica`, `\estrutura`, `\newman`, `\fischer`, `\cadeira`, `\reacao`, `\mecanismo`, `\lewis`, `\chemfig`, `\ce` e `\schemestart ... \schemestop`. O fundo é branco e a resolução é de 600 dpi.
+- O botão **Salvar PNG**, na barra do código, salva em PNG a estrutura em que o cursor está, para usar no Word ou no PowerPoint. Funciona com `\quimica`, `\estrutura`, `\newman`, `\fischer`, `\cadeira`, `\reacao`, `\mecanismo`, `\lewis`, `\chemfig`, `\ce` e `\schemestart ... \schemestop`. O fundo é branco e a resolução é de 600 dpi.
 - **Ctrl+J** localiza a linha no PDF. Clique duas vezes no PDF para ir ao código. O **Histórico** guarda versões locais e preserva o texto atual antes de restaurar uma versão antiga.
 
 Enquanto você escreve, o indicador de sintaxe sugere como fechar delimitadores e ambientes. Clique para ir à linha indicada. É uma verificação de texto, sujeita a falsos avisos em macros e em expressões com delimitadores intencionalmente assimétricos.
@@ -130,7 +130,7 @@ Fórmula: \formula{benzeno}. Massa molar: \massa{benzeno}.\par
 \end{document}
 ```
 
-A largura opcional é o limite do desenho. Por padrão ele só encolhe se ultrapassar a linha. Desenhos na mesma linha se alinham pelo meio. Para pôr um texto embaixo, escreva-o entre colchetes logo depois da chave, sem espaço: `\quimica{benzeno}[Benzeno]`. Use `\\` para quebrar a linha do texto. No mesmo parágrafo ou na mesma linha de uma tabela, os textos ficam todos na mesma altura. Vale também para `\estrutura`, `\newman`, `\fischer` e `\cadeira`. Para estereoquímica informe descritores como (R), (S), (E) ou (Z) no nome.
+A largura opcional é o limite do desenho. Por padrão ele só encolhe se ultrapassar a linha. Desenhos na mesma linha se alinham pelo meio e, com um espaço entre os comandos, ficam separados; para mais distância, use `\quad`. Para pôr um texto embaixo, escreva-o entre colchetes logo depois da chave, sem espaço: `\quimica{benzeno}[Benzeno]`. Use `\\` para quebrar a linha do texto. No mesmo parágrafo ou na mesma linha de uma tabela, os textos ficam todos na mesma altura. Vale também para `\estrutura`, `\newman`, `\fischer` e `\cadeira`. Para estereoquímica informe descritores como (R), (S), (E) ou (Z) no nome.
 
 O OPSIN interpreta nomes em inglês e traduções brasileiras. O Indigo calcula fórmula, massa molar média em g/mol e identifica grupos funcionais por padrões. A lista de grupos é parcial. `\massa` e `\formula` também aceitam elementos e fórmulas neutras, como `\massa{Ferro}`, `\massa{Fe}` e `\massa{Ca(OH)2}`. O nome de um elemento vale um átomo: `\massa{cloro}` é Cl, e o gás é `\massa{Cl2}`. IUPAC e condensada consultam 102 fichas com sinônimos. Para adicionar uma ficha, edite quimica/compostos.json, seguindo a ordem nome sistemático em português, nome em inglês, fórmula condensada e sinônimos opcionais. Reinicie o QuimTex após editar os dados.
 
@@ -144,7 +144,7 @@ O comando `\reacao` desenha uma reação inteira, com as estruturas alinhadas à
 \reacao[10cm]{eteno ->[H2O, H+] etanol ->[KMnO4] ácido etanoico}
 ~~~
 
-Nomes viram estruturas, e fórmulas como `Br2` ficam como texto. Deixe um espaço de cada lado do sinal +. As setas são `->`, `<=>` e `<->`. O primeiro colchete vai acima da seta e o segundo, abaixo. Coeficientes vêm antes do nome, com espaço: `2 etanol`. Uma reação mais larga que a linha, ou que o limite entre colchetes, continua na linha de baixo, de preferência a partir da seta. Nomes como cloro e oxigênio indicam os gases Cl2 e O2. O painel Ciência confere a conservação nas reações reconhecidas. O desenho não altera os coeficientes e não prevê se a reação ocorre.
+Nomes viram estruturas, e fórmulas como `Br2` ficam como texto. Deixe um espaço de cada lado do sinal +. As setas são `->`, `<=>` e `<->`. O primeiro colchete vai acima da seta e o segundo, abaixo. Coeficientes vêm antes do nome, com espaço: `2 etanol`. Uma reação mais larga que a linha, ou que o limite entre colchetes, continua na linha de baixo, de preferência a partir da seta. Nomes como cloro e oxigênio indicam os gases Cl2 e O2. O painel Ferramentas confere a conservação nas reações reconhecidas. O desenho não altera os coeficientes e não prevê se a reação ocorre.
 
 O comando `\mecanismo` desenha a reação com as setas curvas dos elétrons. Escreva `@1` logo depois do átomo ou da ligação de onde a seta 1 sai e `!1` logo depois de onde ela chega. As outras setas usam 2, 3 e assim por diante.
 

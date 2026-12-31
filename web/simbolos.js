@@ -1,6 +1,52 @@
 // Um único catálogo para a faixa de acesso rápido e o painel completo.
+// O último campo, se houver, é o desenho em miniaturas/ (feito por miniaturas.py).
 // ¦ recebe a seleção ou o cursor. § recebe a base de um expoente ou índice.
 const grupos = [
+  ['Estruturas', [
+    ['Estrutura', 'Desenhar molécula', '\\quimica{¦}', null, true, 'estrutura'],
+    ['H–C≡C–H', 'Estrutura com todos os átomos, pelo nome', '\\estrutura{¦}', null, true, 'completa'],
+    ['R–C–R', 'Bastão com ramificações R', '\\quimica{R-C(-R)-R¦}', null, true, 'bastao'],
+    ['Anel–R', 'Anel com grupos: posição, ligação e grupo', '\\quimica{benzeno(1-R)(4-OH)¦}', null, true, 'anel'],
+    ['Texto embaixo', 'Molécula com um texto embaixo', '\\quimica{¦}[]', null, true, 'texto'],
+    ['Lewis', 'Estrutura de Lewis', '\\lewis{¦}', null, true, 'lewis'],
+  ]],
+  ['Reações e mecanismos', [
+    ['Reação', 'Reação com estruturas desenhadas', '\\reacao{¦}', null, true, 'reacao'],
+    ['Sₙ2', 'Mecanismo de substituição Sₙ2, com setas curvas', '\\mecanismo{HO^-@1 + H3C!1-@2Br!2 -> HO-CH3 + Br^-¦}', null, true, 'sn2'],
+    ['E2', 'Mecanismo de eliminação E2', '\\mecanismo{HO^-@1 + H!1-@2CH2-!2CH2-@3Br!3 -> H2O + CH2=CH2 + Br^-¦}', null, true, 'e2'],
+    ['C=C + HX', 'Mecanismo de adição de HX a alceno', '\\mecanismo{CH2=@1CH2 + H!1-@2Br!2 -> CH3-CH2^+!3 + Br^-@3 -> CH3-CH2-Br¦}', null, true, 'adicao'],
+    ['Nu + C=O', 'Mecanismo de adição nucleofílica à carbonila', '\\mecanismo{HO^-@1 + R-C!1(=@2O!2)-H -> R-C(-O^-)(-OH)-H¦}', null, true, 'carbonila'],
+  ]],
+  ['Projeções', [
+    ['Newman', 'Projeção de Newman: frente / trás / ângulo', '\\newman{CH3 H H / CH3 H H / anti¦}', null, true, 'newman'],
+    ['Fischer', 'Projeção de Fischer, de cima para baixo', '\\fischer{CHO, H-OH, HO-H, H-OH, H-OH, CH2OH¦}', null, true, 'fischer'],
+    ['Cadeira', 'Ciclo-hexano em cadeira, com grupos em ax ou eq', '\\cadeira{1-OH eq, 4-CH3 ax¦}', null, true, 'cadeira'],
+  ]],
+  ['Dados do composto', [
+    ['Fórmula', 'Fórmula pelo nome', '\\formula{¦}', null, true],
+    ['Massa', 'Massa molar', '\\massa{¦}', null, true],
+    ['% massa', 'Composição percentual em massa', '\\percentual{¦}', null, true],
+    ['Condensada', 'Fórmula condensada', '\\condensada{¦}', null, true],
+    ['IUPAC', 'Nome sistemático', '\\iupac{¦}', null, true],
+    ['Função', 'Função orgânica', '\\funcao{¦}', null, true],
+    ['1s² 2s²', 'Distribuição eletrônica: ferro, Fe ou Fe^2+', '\\distribuicao{¦}', null, true],
+    ['Balancear', 'Balancear equação', '\\balancear{¦}', null, true],
+  ]],
+  ['Fórmulas químicas', [
+    ['H₂O', 'Fórmula ou reação', '\\ce{¦}', null, true],
+    ['Na⁺', 'Cátion', '\\ce{¦^+}', '^+', true],
+    ['Cl⁻', 'Ânion', '\\ce{¦^-}', '^-', true],
+    ['¹⁴C', 'Isótopo', '\\ce{^{14}_{6}C}', '^{14}_{6}C', true],
+    ['e⁻', 'Elétron', '\\ce{e^-}', 'e^-', true],
+    ['(s)', 'Sólido', '\\ce{¦(s)}', '(s)', true],
+    ['(l)', 'Líquido', '\\ce{¦(l)}', '(l)', true],
+    ['(g)', 'Gás', '\\ce{¦(g)}', '(g)', true],
+    ['(aq)', 'Aquoso', '\\ce{¦(aq)}', '(aq)', true],
+    ['ΔH', 'Variação de entalpia', '\\Delta H'],
+    ['pH', 'pH', '\\mathrm{pH}'],
+    ['Kₐ', 'Constante de acidez', 'K_a'],
+    ['mol/L', 'Mol por litro', '\\mathrm{mol/L}'],
+  ]],
   ['Fórmulas', [
     ['x²', 'Expoente', '§^{¦}'], ['x₂', 'Índice', '§_{¦}'],
     ['√x', 'Raiz quadrada', '\\sqrt{¦}'], ['a⁄b', 'Fração', '\\frac{¦}{}'],
@@ -48,37 +94,6 @@ const grupos = [
     ['ζ', 'Zeta', '\\zeta'], ['η', 'Eta', '\\eta'], ['κ', 'Capa', '\\kappa'], ['ξ', 'Csi', '\\xi'],
     ['Γ', 'Gama maiúsculo', '\\Gamma'], ['Θ', 'Teta maiúsculo', '\\Theta'], ['Λ', 'Lambda maiúsculo', '\\Lambda'],
     ['Π', 'Pi maiúsculo', '\\Pi'], ['Φ', 'Fi maiúsculo', '\\Phi'], ['Ψ', 'Psi maiúsculo', '\\Psi'],
-  ]],
-  ['Química', [
-    ['H₂O', 'Fórmula ou reação', '\\ce{¦}', null, true],
-    ['Estrutura', 'Desenhar molécula', '\\quimica{¦}', null, true],
-    ['H–C≡C–H', 'Estrutura com todos os átomos, pelo nome', '\\estrutura{¦}', null, true],
-    ['1s² 2s²', 'Distribuição eletrônica: ferro, Fe ou Fe^2+', '\\distribuicao{¦}', null, true],
-    ['R–C–R', 'Bastão com ramificações R', '\\quimica{R-C(-R)-R¦}', null, true],
-    ['Texto embaixo', 'Molécula com um texto embaixo', '\\quimica{¦}[]', null, true],
-    ['Anel–R', 'Anel com grupos: posição, ligação e grupo', '\\quimica{benzeno(1-R)(4-OH)¦}', null, true],
-    ['Fórmula', 'Fórmula pelo nome', '\\formula{¦}', null, true],
-    ['Massa', 'Massa molar', '\\massa{¦}', null, true],
-    ['Lewis', 'Estrutura de Lewis', '\\lewis{¦}', null, true],
-    ['% massa', 'Composição percentual em massa', '\\percentual{¦}', null, true],
-    ['Balancear', 'Balancear equação', '\\balancear{¦}', null, true],
-    ['Reação', 'Reação com estruturas desenhadas', '\\reacao{¦}', null, true],
-    ['Sₙ2', 'Mecanismo de substituição Sₙ2, com setas curvas', '\\mecanismo{HO^-@1 + H3C!1-@2Br!2 -> HO-CH3 + Br^-¦}', null, true],
-    ['E2', 'Mecanismo de eliminação E2', '\\mecanismo{HO^-@1 + H!1-@2CH2-!2CH2-@3Br!3 -> H2O + CH2=CH2 + Br^-¦}', null, true],
-    ['C=C + HX', 'Mecanismo de adição de HX a alceno', '\\mecanismo{CH2=@1CH2 + H!1-@2Br!2 -> CH3-CH2^+!3 + Br^-@3 -> CH3-CH2-Br¦}', null, true],
-    ['Nu + C=O', 'Mecanismo de adição nucleofílica à carbonila', '\\mecanismo{HO^-@1 + R-C!1(=@2O!2)-H -> R-C(-O^-)(-OH)-H¦}', null, true],
-    ['Newman', 'Projeção de Newman: frente / trás / ângulo', '\\newman{CH3 H H / CH3 H H / anti¦}', null, true],
-    ['Fischer', 'Projeção de Fischer, de cima para baixo', '\\fischer{CHO, H-OH, HO-H, H-OH, H-OH, CH2OH¦}', null, true],
-    ['Cadeira', 'Ciclo-hexano em cadeira, com grupos em ax ou eq', '\\cadeira{1-OH eq, 4-CH3 ax¦}', null, true],
-    ['IUPAC', 'Nome sistemático', '\\iupac{¦}', null, true],
-    ['Função', 'Função orgânica', '\\funcao{¦}', null, true],
-    ['Condensada', 'Fórmula condensada', '\\condensada{¦}', null, true],
-    ['Na⁺', 'Cátion', '\\ce{¦^+}', '^+', true], ['Cl⁻', 'Ânion', '\\ce{¦^-}', '^-', true],
-    ['¹⁴C', 'Isótopo', '\\ce{^{14}_{6}C}', '^{14}_{6}C', true], ['e⁻', 'Elétron', '\\ce{e^-}', 'e^-', true],
-    ['(s)', 'Sólido', '\\ce{¦(s)}', '(s)', true], ['(l)', 'Líquido', '\\ce{¦(l)}', '(l)', true],
-    ['(g)', 'Gás', '\\ce{¦(g)}', '(g)', true], ['(aq)', 'Aquoso', '\\ce{¦(aq)}', '(aq)', true],
-    ['ΔH', 'Variação de entalpia', '\\Delta H'], ['pH', 'pH', '\\mathrm{pH}'],
-    ['Kₐ', 'Constante de acidez', 'K_a'], ['mol/L', 'Mol por litro', '\\mathrm{mol/L}'],
   ]],
 ];
 
@@ -142,11 +157,16 @@ export function criarSimbolos(cm, pref, gravar) {
     });
     cm.focus();
   }
-  function botao(s) {
-    const [, nome, modelo] = catalogo.get(s);
+  function botao(s, comDesenho) {
+    const [, nome, modelo, , , desenho] = catalogo.get(s);
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = s;
+    if (comDesenho === true && desenho) {
+      const d = document.createElement('i');
+      d.style.maskImage = `url(miniaturas/${desenho}.png)`;
+      b.prepend(d);
+    }
     b.dataset.simbolo = s;
     const exemplo = modelo.replace('§', 'x').replace('¦', '…').replace('{}', '{…}');
     b.title = nome + '  ·  ' + exemplo;
@@ -171,7 +191,7 @@ export function criarSimbolos(cm, pref, gravar) {
     grupos.split('|').forEach((itens, i) => {
       const grupo = document.createElement('div');
       grupo.className = cores[i];
-      grupo.append(...itens.split(' ').map(botao));
+      grupo.append(...itens.split(' ').map(s => botao(s)));
       linha.append(grupo);
     });
     faixa.append(linha);
@@ -179,10 +199,11 @@ export function criarSimbolos(cm, pref, gravar) {
   for (const [nome, itens] of grupos) {
     const titulo = document.createElement('h2'), grade = document.createElement('div');
     titulo.textContent = nome;
-    grade.className = { Fórmulas: 'grade f1', 'Conjuntos e lógica': 'grade f5', Setas: 'grade f3', 'Letras gregas': 'grade f6', Química: 'grade quimica f4' }[nome];
+    grade.className = { Fórmulas: 'grade f1', 'Conjuntos e lógica': 'grade f5', Setas: 'grade f3', 'Letras gregas': 'grade f6',
+      Estruturas: 'grade quimica desenhos f4', 'Reações e mecanismos': 'grade quimica desenhos largos f4', Projeções: 'grade quimica desenhos f4' }[nome] ?? 'grade quimica f4';
     grade.setAttribute('role', 'group');
     grade.setAttribute('aria-label', nome);
-    grade.append(...itens.map(([s]) => botao(s)));
+    grade.append(...itens.map(([s]) => botao(s, true)));
     painel.append(titulo, grade);
   }
   const busca = document.querySelector('#buscarSimbolo'), modo=document.querySelector('#editarFavoritos');
@@ -195,7 +216,7 @@ export function criarSimbolos(cm, pref, gravar) {
   function atualizar() {
     modo.setAttribute('aria-pressed',editar);
     modo.textContent=editar?'✓ Concluir':'☆ Favoritos';
-    fav.replaceChildren(...pref.favoritos.filter(s=>catalogo.has(s)).map(botao));
+    fav.replaceChildren(...pref.favoritos.filter(s=>catalogo.has(s)).map(s => botao(s)));
     for(const grade of painel.querySelectorAll('.grade')){
       for(const b of grade.children){
         b.hidden=!normal(b.title+' '+b.textContent).includes(normal(busca.value.trim()));

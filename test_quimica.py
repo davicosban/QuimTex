@@ -1,9 +1,12 @@
 """Testes do QuimTex sem interface: python -m unittest test_quimica."""
+import re
+import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
+import compilador
 from quimica.balanco import ELEMENTOS as SIMBOLOS, balancear
 from quimica.fontes import fontes
 from quimica.gera import Gerador, gerado, alinhados
@@ -160,6 +163,19 @@ class TestQuimica(TestCase):
         Gerador(self.cache).preparar(self.tex, *fontes(self.tex, self.raiz)[1:])
         self.assertIn(r"\ensuremath{\vcenter{\hbox{\usebox{\folhacaixa}}}}", self.saida.read_text("utf-8"))
 
+    def test_vizinhos_separados(self):
+        self.tex.write_text(r"\documentclass{article}\usepackage{chemfig}\input{quimica}\newcommand\mede[1]{\sbox0{#1}\typeout{MEDE \the\wd0}}\begin{document}"
+                            r"\mede{\quimica{R-C-R}}\mede{\quimica{R-C-R} \quimica{R-C-R}}\mede{\quimica{R-C-R}\quad\quimica{R-C-R}}\mede{a \quimica{R-C-R}}\mede{a }"
+                            r"\end{document}", "utf-8")
+        gerador = Gerador(self.cache)
+        self.addCleanup(gerador.motor.fechar)
+        self.assertEqual(gerador.preparar(self.tex, *fontes(self.tex, self.raiz)[1:]), [])
+        subprocess.run([compilador.ferramenta("pdflatex"), "-interaction=nonstopmode", "main.tex"], cwd=self.raiz, capture_output=True, stdin=subprocess.DEVNULL, env=compilador.ambiente(), timeout=90)
+        um, dois, quad, texto, letra = (float(x) for x in re.findall(r"MEDE ([\d.]+)pt", (self.raiz / "main.log").read_text("utf-8", "replace")))
+        self.assertAlmostEqual(dois, 2 * um + 13.33, 1)      # o espaço comum e mais 1em
+        self.assertAlmostEqual(quad, 2 * um + 10, 1)         # quem já pôs \quad fica como estava
+        self.assertAlmostEqual(texto, letra + um, 1)         # no meio do texto, nada muda
+
     def test_mecanismo(self):
         nome = lambda n: "<" + n + ">"
         sn2 = mecanismo.montar("HO^-@1 + H3C!1-@2Br!2 -> HO-CH3 + Br^-", nome)
@@ -208,6 +224,8 @@ class TestQuimica(TestCase):
         for errado in ("benzeno(7-R)", "benzeno(1=O)", "benzeno(1-R)(1-R)", "naftaleno(1-R)", "benzeno(1-Zz)", "piridina(1-R)", "ciclo-hexano(1-R)(1-R)(1-R)"):
             with self.assertRaises(ValueError, msg=errado):
                 anel(errado)
+        with self.assertRaisesRegex(ValueError, "quis dizer “benzeno”"):
+            anel("benzenno(1-R)")
         for texto, angulo, esperado in (("NO2", 180, ("O_{2}N", 2)), ("O2N", 180, ("O_{2}N", 2)), ("HO", 0, ("OH", 1)), ("OH", 180, ("HO", 2)), ("CH3", 90, ("CH_{3}", 1)),
                                          ("NH3^+", 180, ("H_{3}N^{+}", 2)), ("NH3^+", 0, ("NH_{3}^{+}", 1)), ("COO^-", 180, ("O^{-}OC", 3)), ("COO^-", 0, ("COO^{-}", 1)),
                                          ("H3CO", 180, ("H_{3}CO", 3)), ("H3CO", 0, ("OCH_{3}", 1)), ("HOH2C", 180, ("HOH_{2}C", 4)), ("HOCH2", 180, ("HOH_{2}C", 4)),

@@ -58,6 +58,8 @@ Cantos de 3 px em controles e células, 5 px em menus, 6 px em diálogos. Fresta
 ## Components
 - **Célula do projeto:** símbolo de duas letras tirado do nome e cor tirada do caminho. Na lista, o número é a ordem. No topo ela é o estado: a cor sobe enquanto compila, fica cheia ao terminar e, com erro, fica vermelha com o número de erros.
 - **Botão principal:** um por tela, preto no claro e amarelo no escuro.
+- **Símbolos de química:** estruturas, reações e projeções mostram o desenho acima do nome, na cor do texto (máscara em `web/miniaturas`, feita por `miniaturas.py`).
+- **Modelos:** cartões com a primeira página de cada um.
 - **Símbolos:** fundo com 30% da cor da família; cor cheia ao passar o mouse.
 
 ## Do's and Don'ts
